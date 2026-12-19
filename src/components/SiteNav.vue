@@ -17,13 +17,13 @@ onMounted(() => {
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (entry.isIntersecting) active.value = entry.target.id
+        if (entry.isIntersecting) active.value = entry.target.id === 'top' ? '' : entry.target.id
       }
     },
     { rootMargin: '-45% 0px -50% 0px' },
   )
-  for (const item of items) {
-    const section = document.getElementById(item.id)
+  for (const id of ['top', ...items.map((item) => item.id)]) {
+    const section = document.getElementById(id)
     if (section) observer.observe(section)
   }
 })

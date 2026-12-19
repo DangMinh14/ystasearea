@@ -1,6 +1,13 @@
 <script setup lang="ts">
+import { onMounted } from 'vue'
 import SiteNav from './components/SiteNav.vue'
 import HeroSection from './components/HeroSection.vue'
+import ExperienceSection from './components/ExperienceSection.vue'
+import WorkSection from './components/WorkSection.vue'
+
+onMounted(() => {
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' })
+})
 </script>
 
 <template>
@@ -8,6 +15,8 @@ import HeroSection from './components/HeroSection.vue'
   <SiteNav />
   <main id="main">
     <HeroSection />
+    <ExperienceSection />
+    <WorkSection />
   </main>
 </template>
 
