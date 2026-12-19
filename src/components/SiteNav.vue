@@ -100,8 +100,10 @@ onBeforeUnmount(() => observer?.disconnect())
   transition: color var(--duration), background-color var(--duration);
 }
 
-.site-nav__link:hover {
-  color: var(--color-ink);
+@media (hover: hover) {
+  .site-nav__link:hover {
+    color: var(--color-ink);
+  }
 }
 
 .site-nav__link--active {

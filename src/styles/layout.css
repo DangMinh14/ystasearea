@@ -37,6 +37,7 @@
 }
 
 .button {
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -56,8 +57,10 @@
   color: #ffffff;
 }
 
-.button--primary:hover {
-  background: var(--color-accent-strong);
+@media (hover: hover) {
+  .button--primary:hover {
+    background: var(--color-accent-strong);
+  }
 }
 
 .button--secondary {
@@ -66,8 +69,10 @@
   color: var(--color-ink);
 }
 
-.button--secondary:hover {
-  border-color: var(--color-ink);
+@media (hover: hover) {
+  .button--secondary:hover {
+    border-color: var(--color-ink);
+  }
 }
 
 .text-link {
@@ -79,9 +84,11 @@
   transition: text-decoration-color var(--duration), color var(--duration);
 }
 
-.text-link:hover {
-  color: var(--color-accent);
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .text-link:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
 }
 
 @media (max-width: 767px) {
@@ -92,4 +99,8 @@
   .section {
     padding-block: var(--space-7);
   }
+}
+
+.button:active {
+  transform: translateY(1px);
 }

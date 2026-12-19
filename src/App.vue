@@ -4,6 +4,9 @@ import SiteNav from './components/SiteNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import ExperienceSection from './components/ExperienceSection.vue'
 import WorkSection from './components/WorkSection.vue'
+import SkillsSection from './components/SkillsSection.vue'
+import BackgroundSection from './components/BackgroundSection.vue'
+import ContactSection from './components/ContactSection.vue'
 
 onMounted(() => {
   if (location.hash) document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' })
@@ -17,6 +20,9 @@ onMounted(() => {
     <HeroSection />
     <ExperienceSection />
     <WorkSection />
+    <SkillsSection />
+    <BackgroundSection />
+    <ContactSection />
   </main>
 </template>
 
