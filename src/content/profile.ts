@@ -47,7 +47,7 @@ export type Profile = {
 }
 
 export const profile: Profile = {
-  name: 'Minh Dang',
+  name: 'Nguyen Minh Dang',
   role: '.NET Software Engineer',
   location: 'Ho Chi Minh City, Vietnam',
   availability: 'Open to new opportunities',
