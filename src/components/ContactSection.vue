@@ -6,24 +6,26 @@ const [emailUser, emailDomain] = profile.email.split('@')
 </script>
 
 <template>
-  <section id="contact" class="section container" aria-labelledby="contact-title">
-    <div class="contact">
-      <h2 id="contact-title" class="contact__title">Contact</h2>
-      <p class="contact__text">The fastest way to reach me is email.</p>
-      <a class="contact__email" :href="`mailto:${profile.email}`">{{ emailUser }}@<wbr />{{ emailDomain }}</a>
-      <ul class="contact__links">
-        <li v-for="link in profile.links" :key="link.href">
-          <a class="text-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
-        </li>
-        <li>
-          <a class="text-link" :href="profile.cv" download>Download CV</a>
-        </li>
-      </ul>
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="contact">
+        <h2 id="contact-title" class="contact__title">Contact</h2>
+        <p class="contact__text">The fastest way to reach me is email.</p>
+        <a class="contact__email" :href="`mailto:${profile.email}`">{{ emailUser }}@<wbr />{{ emailDomain }}</a>
+        <ul class="contact__links">
+          <li v-for="link in profile.links" :key="link.href">
+            <a class="text-link" :href="link.href" target="_blank" rel="noreferrer">{{ link.label }}</a>
+          </li>
+          <li>
+            <a class="text-link" :href="profile.cv" download>Download CV</a>
+          </li>
+        </ul>
+      </div>
+      <footer class="contact__footer">
+        <p>&copy; {{ year }} {{ profile.name }}</p>
+        <p>{{ profile.location }}</p>
+      </footer>
     </div>
-    <footer class="contact__footer">
-      <p>&copy; {{ year }} {{ profile.name }}</p>
-      <p>{{ profile.location }}</p>
-    </footer>
   </section>
 </template>
 

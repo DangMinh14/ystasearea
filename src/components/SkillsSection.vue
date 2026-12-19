@@ -3,18 +3,20 @@ import { profile } from '../content/profile'
 </script>
 
 <template>
-  <section id="skills" class="section container" aria-labelledby="skills-title">
-    <h2 id="skills-title" class="section__title">Skills</h2>
-    <dl class="skills">
-      <div v-for="group in profile.skills" :key="group.name" class="skills__group">
-        <dt class="skills__name">{{ group.name }}</dt>
-        <dd>
-          <ul class="tag-list">
-            <li v-for="item in group.items" :key="item" class="tag skills__item">{{ item }}</li>
-          </ul>
-        </dd>
-      </div>
-    </dl>
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <h2 id="skills-title" class="section__title">Skills</h2>
+      <dl class="skills">
+        <div v-for="group in profile.skills" :key="group.name" class="skills__group">
+          <dt class="skills__name">{{ group.name }}</dt>
+          <dd>
+            <ul class="tag-list">
+              <li v-for="item in group.items" :key="item" class="tag skills__item">{{ item }}</li>
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </div>
   </section>
 </template>
 

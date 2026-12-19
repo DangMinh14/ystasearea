@@ -2,14 +2,15 @@
   --font-sans: 'Geist Variable', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'Consolas', monospace;
 
-  --color-page: #f6f7f9;
-  --color-surface: #ffffff;
+  --color-page: #eef1f4;
+  --color-band: #e5eaee;
+  --color-surface: #f8f9fb;
   --color-ink: #14181d;
-  --color-muted: #5b6570;
-  --color-line: #dfe3e8;
+  --color-muted: #515c66;
+  --color-line: #d3dae1;
   --color-accent: #047857;
   --color-accent-strong: #065f46;
-  --color-accent-soft: #e7f4ef;
+  --color-accent-soft: #dbeee6;
 
   --radius-card: 12px;
   --radius-button: 8px;
@@ -25,7 +26,7 @@
   --space-8: 72px;
   --space-9: 96px;
 
-  --container: 960px;
+  --container: 1200px;
   --nav-height: 56px;
   --duration: 150ms;
 }

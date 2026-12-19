@@ -3,64 +3,66 @@ import { profile } from '../content/profile'
 </script>
 
 <template>
-  <section id="work" class="section container" aria-labelledby="work-title">
-    <h2 id="work-title" class="section__title">Selected work</h2>
-    <div class="work">
-      <article
-        v-for="(item, index) in profile.selectedWork"
-        :key="item.title"
-        class="work-card"
-        :class="{ 'work-card--featured': index === 0 }"
-      >
-        <header class="work-card__header">
-          <h3 class="work-card__title">{{ item.title }}</h3>
-          <p class="work-card__context">{{ item.context }}</p>
-        </header>
-        <dl class="work-card__details">
-          <div class="work-card__row">
-            <dt class="work-card__label">Problem</dt>
-            <dd>{{ item.problem }}</dd>
-          </div>
-          <div class="work-card__row">
-            <dt class="work-card__label">Approach</dt>
-            <dd>{{ item.approach }}</dd>
-          </div>
-          <div class="work-card__row">
-            <dt class="work-card__label">Outcome</dt>
-            <dd class="work-card__outcome">{{ item.outcome }}</dd>
-          </div>
-        </dl>
-        <ul class="work-card__stack tag-list" aria-label="Stack">
-          <li v-for="tech in item.stack" :key="tech" class="tag">{{ tech }}</li>
-        </ul>
-      </article>
-    </div>
-
-    <h3 class="side-projects__title">Side projects</h3>
-    <ul class="side-projects">
-      <li v-for="project in profile.sideProjects" :key="project.title" class="side-project">
-        <div class="side-project__main">
-          <h4 class="side-project__name">{{ project.title }}</h4>
-          <p class="side-project__description">{{ project.description }}</p>
-          <ul class="tag-list" aria-label="Stack">
-            <li v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</li>
+  <section id="work" class="section section--tinted" aria-labelledby="work-title">
+    <div class="container">
+      <h2 id="work-title" class="section__title">Selected work</h2>
+      <div class="work">
+        <article
+          v-for="(item, index) in profile.selectedWork"
+          :key="item.title"
+          class="work-card"
+          :class="{ 'work-card--featured': index === 0 }"
+        >
+          <header class="work-card__header">
+            <h3 class="work-card__title">{{ item.title }}</h3>
+            <p class="work-card__context">{{ item.context }}</p>
+          </header>
+          <dl class="work-card__details">
+            <div class="work-card__row">
+              <dt class="work-card__label">Problem</dt>
+              <dd>{{ item.problem }}</dd>
+            </div>
+            <div class="work-card__row">
+              <dt class="work-card__label">Approach</dt>
+              <dd>{{ item.approach }}</dd>
+            </div>
+            <div class="work-card__row">
+              <dt class="work-card__label">Outcome</dt>
+              <dd class="work-card__outcome">{{ item.outcome }}</dd>
+            </div>
+          </dl>
+          <ul class="work-card__stack tag-list" aria-label="Stack">
+            <li v-for="tech in item.stack" :key="tech" class="tag">{{ tech }}</li>
           </ul>
-        </div>
-        <div class="side-project__links">
-          <a
-            v-for="link in project.links"
-            :key="link.href"
-            class="text-link"
-            :href="link.href"
-            target="_blank"
-            rel="noreferrer"
-            :aria-label="`${project.title} ${link.label}`"
-          >
-            {{ link.label }}
-          </a>
-        </div>
-      </li>
-    </ul>
+        </article>
+      </div>
+
+      <h3 class="side-projects__title">Side projects</h3>
+      <ul class="side-projects">
+        <li v-for="project in profile.sideProjects" :key="project.title" class="side-project">
+          <div class="side-project__main">
+            <h4 class="side-project__name">{{ project.title }}</h4>
+            <p class="side-project__description">{{ project.description }}</p>
+            <ul class="tag-list" aria-label="Stack">
+              <li v-for="tech in project.stack" :key="tech" class="tag">{{ tech }}</li>
+            </ul>
+          </div>
+          <div class="side-project__links">
+            <a
+              v-for="link in project.links"
+              :key="link.href"
+              class="text-link"
+              :href="link.href"
+              target="_blank"
+              rel="noreferrer"
+              :aria-label="`${project.title} ${link.label}`"
+            >
+              {{ link.label }}
+            </a>
+          </div>
+        </li>
+      </ul>
+    </div>
   </section>
 </template>
 

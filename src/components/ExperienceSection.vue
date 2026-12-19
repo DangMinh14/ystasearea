@@ -3,22 +3,24 @@ import { profile } from '../content/profile'
 </script>
 
 <template>
-  <section id="experience" class="section container" aria-labelledby="experience-title">
-    <h2 id="experience-title" class="section__title">Experience</h2>
-    <article v-for="role in profile.experience" :key="role.company" class="experience">
-      <header class="experience__meta">
-        <h3 class="experience__company">{{ role.company }}</h3>
-        <p class="experience__title">{{ role.title }}</p>
-        <p class="experience__period">{{ role.period }}</p>
-        <p v-if="role.location" class="experience__location">{{ role.location }}</p>
-      </header>
-      <div class="experience__body">
-        <p v-if="role.summary" class="experience__summary">{{ role.summary }}</p>
-        <ul class="experience__highlights">
-          <li v-for="item in role.highlights" :key="item" class="experience__highlight">{{ item }}</li>
-        </ul>
-      </div>
-    </article>
+  <section id="experience" class="section" aria-labelledby="experience-title">
+    <div class="container">
+      <h2 id="experience-title" class="section__title">Experience</h2>
+      <article v-for="role in profile.experience" :key="role.company" class="experience">
+        <header class="experience__meta">
+          <h3 class="experience__company">{{ role.company }}</h3>
+          <p class="experience__title">{{ role.title }}</p>
+          <p class="experience__period">{{ role.period }}</p>
+          <p v-if="role.location" class="experience__location">{{ role.location }}</p>
+        </header>
+        <div class="experience__body">
+          <p v-if="role.summary" class="experience__summary">{{ role.summary }}</p>
+          <ul class="experience__highlights">
+            <li v-for="item in role.highlights" :key="item" class="experience__highlight">{{ item }}</li>
+          </ul>
+        </div>
+      </article>
+    </div>
   </section>
 </template>
 
@@ -83,6 +85,14 @@ import { profile } from '../content/profile'
   width: 10px;
   height: 2px;
   background: var(--color-accent);
+}
+
+@media (min-width: 1100px) {
+  .experience__highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-6);
+    max-width: none;
+  }
 }
 
 @media (max-width: 767px) {

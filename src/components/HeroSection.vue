@@ -4,46 +4,54 @@ import heroImage from '../assets/images/hero.jpg'
 </script>
 
 <template>
-  <section id="top" class="hero container" aria-label="Introduction">
-    <div class="hero__text">
-      <p class="hero__meta">
-        <span class="hero__availability">{{ profile.availability }}</span>
-        <span>{{ profile.years }}</span>
-      </p>
-      <h1 class="hero__name">{{ profile.name }}</h1>
-      <p class="hero__lead">
-        <strong class="hero__role">{{ profile.role }}</strong> in {{ profile.location }}. {{ profile.summary }}
-      </p>
-      <div class="hero__actions">
-        <a class="button button--primary" :href="`mailto:${profile.email}`">Email me</a>
-        <a class="button button--secondary" :href="profile.cv" download>Download CV</a>
-        <span class="hero__links">
-          <a
-            v-for="link in profile.links"
-            :key="link.href"
-            class="text-link"
-            :href="link.href"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {{ link.label }}
-          </a>
-        </span>
+  <section id="top" class="hero" aria-label="Introduction">
+    <div class="hero__inner container">
+      <div class="hero__text">
+        <p class="hero__meta">
+          <span class="hero__availability">{{ profile.availability }}</span>
+          <span>{{ profile.years }}</span>
+        </p>
+        <h1 class="hero__name">{{ profile.name }}</h1>
+        <p class="hero__lead">
+          <strong class="hero__role">{{ profile.role }}</strong> in {{ profile.location }}. {{ profile.summary }}
+        </p>
+        <div class="hero__actions">
+          <a class="button button--primary" :href="`mailto:${profile.email}`">Email me</a>
+          <a class="button button--secondary" :href="profile.cv" download>Download CV</a>
+          <span class="hero__links">
+            <a
+              v-for="link in profile.links"
+              :key="link.href"
+              class="text-link"
+              :href="link.href"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {{ link.label }}
+            </a>
+          </span>
+        </div>
       </div>
+      <img
+        class="hero__photo"
+        :src="heroImage"
+        :alt="`Portrait of ${profile.name}`"
+        width="800"
+        height="1000"
+        fetchpriority="high"
+      />
     </div>
-    <img
-      class="hero__photo"
-      :src="heroImage"
-      :alt="`Portrait of ${profile.name}`"
-      width="800"
-      height="1000"
-      fetchpriority="high"
-    />
   </section>
 </template>
 
 <style scoped>
 .hero {
+  background:
+    radial-gradient(50% 70% at 88% 30%, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent),
+    linear-gradient(var(--color-band), var(--color-page));
+}
+
+.hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
@@ -61,7 +69,7 @@ import heroImage from '../assets/images/hero.jpg'
 }
 
 .hero__availability {
-  color: var(--color-accent);
+  color: var(--color-accent-strong);
   font-weight: 600;
 }
 
@@ -111,7 +119,7 @@ import heroImage from '../assets/images/hero.jpg'
 }
 
 @media (max-width: 767px) {
-  .hero {
+  .hero__inner {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
     padding-block: var(--space-6) var(--space-7);

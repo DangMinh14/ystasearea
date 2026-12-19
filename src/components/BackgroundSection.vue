@@ -3,32 +3,34 @@ import { profile } from '../content/profile'
 </script>
 
 <template>
-  <section id="background" class="section container" aria-labelledby="background-title">
-    <h2 id="background-title" class="section__title">Background</h2>
-    <div class="background">
-      <div>
-        <h3 class="background__heading">Earlier experience</h3>
-        <ul class="background__roles">
-          <li v-for="role in profile.earlier" :key="role.company" class="background__role">
-            <p class="background__period">{{ role.period }}</p>
-            <p class="background__title">{{ role.title }}, {{ role.company }}</p>
-            <p v-for="item in role.highlights" :key="item" class="background__note">{{ item }}</p>
-          </li>
-        </ul>
-      </div>
-      <div class="background__side">
+  <section id="background" class="section section--tinted" aria-labelledby="background-title">
+    <div class="container">
+      <h2 id="background-title" class="section__title">Background</h2>
+      <div class="background">
         <div>
-          <h3 class="background__heading">Education</h3>
-          <p class="background__period">{{ profile.education.period }}</p>
-          <p class="background__title">{{ profile.education.school }}</p>
-          <p class="background__note">{{ profile.education.degree }}</p>
-          <p v-if="profile.education.note" class="background__note">{{ profile.education.note }}</p>
-        </div>
-        <div>
-          <h3 class="background__heading">Languages</h3>
-          <ul>
-            <li v-for="language in profile.languages" :key="language" class="background__note">{{ language }}</li>
+          <h3 class="background__heading">Earlier experience</h3>
+          <ul class="background__roles">
+            <li v-for="role in profile.earlier" :key="role.company" class="background__role">
+              <p class="background__period">{{ role.period }}</p>
+              <p class="background__title">{{ role.title }}, {{ role.company }}</p>
+              <p v-for="item in role.highlights" :key="item" class="background__note">{{ item }}</p>
+            </li>
           </ul>
+        </div>
+        <div class="background__side">
+          <div>
+            <h3 class="background__heading">Education</h3>
+            <p class="background__period">{{ profile.education.period }}</p>
+            <p class="background__title">{{ profile.education.school }}</p>
+            <p class="background__note">{{ profile.education.degree }}</p>
+            <p v-if="profile.education.note" class="background__note">{{ profile.education.note }}</p>
+          </div>
+          <div>
+            <h3 class="background__heading">Languages</h3>
+            <ul>
+              <li v-for="language in profile.languages" :key="language" class="background__note">{{ language }}</li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
