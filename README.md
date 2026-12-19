@@ -1,10 +1,10 @@
-# ystasearea.space (Vue 3)
+# ystasearea
 
-Frontend-only Vue 3 UI, based on the original HTML/CSS/JS example.
+Single-page résumé for Minh Dang, .NET Software Engineer. Vue 3 + TypeScript + Vite, static front end only.
 
-## Scripts
+- `npm install`
+- `npm run dev`
+- `npm run test` (typecheck + Vitest)
+- `npm run build`
 
-- Install dependencies: `npm install`
-- Run dev server: `npm run dev`
-- Build for production: `npm run build`
-- Preview production build: `npm run preview`
+Content lives in `src/content/profile.ts`.

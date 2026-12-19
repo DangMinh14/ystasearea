@@ -1,9 +1,4 @@
 {
   "extends": "./tsconfig.json",
-  "include": [
-    "src/env.d.ts",
-    "src/views/HomeView.vue",
-    "src/components/home/**/*.vue",
-    "src/components/home/**/*.ts"
-  ]
+  "include": ["src/**/*.ts", "src/**/*.vue"]
 }
