@@ -104,3 +104,14 @@
 .button:active {
   transform: translateY(1px);
 }
+
+@media print {
+  .section {
+    padding-block: 16pt;
+  }
+
+  article,
+  li {
+    break-inside: avoid;
+  }
+}

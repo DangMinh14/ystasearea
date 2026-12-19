@@ -68,3 +68,21 @@ a {
     transition-duration: 0ms !important;
   }
 }
+
+@media print {
+  body {
+    background: #ffffff;
+    font-size: 11pt;
+  }
+
+  .site-nav,
+  .skip-link,
+  .button,
+  .hero__photo {
+    display: none !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
